@@ -95,7 +95,7 @@ export function HuffmanTree({ rootNode, activeNodeIds = [], codeTable = {} }) {
   return (
     <div className="relative w-full rounded-2xl bg-[#0B0B12] border border-[#1E1E2E] overflow-hidden shadow-2xl select-none group">
       {/* Visualizer Canvas Controls Header */}
-      <div className="absolute top-4 right-4 z-20 flex items-center gap-1.5 bg-[#12121D]/90 backdrop-blur-md p-1.5 rounded-xl border border-[#26263A] shadow-lg">
+      <div className="absolute bottom-4 sm:bottom-auto sm:top-4 right-4 z-20 flex items-center gap-1.5 bg-[#12121D]/90 backdrop-blur-md p-1.5 rounded-xl border border-[#26263A] shadow-lg">
         <Button
           variant="outline"
           size="sm"

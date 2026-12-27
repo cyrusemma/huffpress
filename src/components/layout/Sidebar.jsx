@@ -11,44 +11,48 @@ import {
 import { Badge } from '../ui/Badge.jsx';
 import { LogoIcon } from '../ui/LogoIcon.jsx';
 
-export function Sidebar({ activeTab, setActiveTab, stats }) {
-  const navItems = [
-    {
-      id: 'home',
-      label: 'Upload & Input',
-      icon: FolderUp,
-      desc: 'Drag & drop or presets'
-    },
-    {
-      id: 'compress',
-      label: 'Compression',
-      icon: Cpu,
-      desc: 'Freq table & bit codes',
-      badge: stats ? stats.compressionRatio : null
-    },
-    {
-      id: 'visualizer',
-      label: 'Tree Visualizer',
-      icon: GitFork,
-      desc: 'Step-by-step Min-Heap',
-      highlight: true
-    },
-    {
-      id: 'decompress',
-      label: 'Decompress',
-      icon: ArchiveRestore,
-      desc: 'Unpack .huff files'
-    },
-    {
-      id: 'about',
-      label: 'DSA & Viva Prep',
-      icon: BookOpen,
-      desc: 'Theory & flashcards'
-    }
-  ];
+const navItems = [
+  {
+    id: 'home',
+    label: 'Upload & Input',
+    shortLabel: 'Upload',
+    icon: FolderUp,
+    desc: 'Drag & drop or presets'
+  },
+  {
+    id: 'compress',
+    label: 'Compression',
+    shortLabel: 'Compress',
+    icon: Cpu,
+    desc: 'Freq table & bit codes'
+  },
+  {
+    id: 'visualizer',
+    label: 'Tree Visualizer',
+    shortLabel: 'Tree',
+    icon: GitFork,
+    desc: 'Step-by-step Min-Heap',
+    highlight: true
+  },
+  {
+    id: 'decompress',
+    label: 'Decompress',
+    shortLabel: 'Unpack',
+    icon: ArchiveRestore,
+    desc: 'Unpack .huff files'
+  },
+  {
+    id: 'about',
+    label: 'DSA & Viva Prep',
+    shortLabel: 'Theory',
+    icon: BookOpen,
+    desc: 'Theory & flashcards'
+  }
+];
 
+export function Sidebar({ activeTab, setActiveTab, stats }) {
   return (
-    <aside className="w-64 flex-shrink-0 bg-[#0D0D14] border-r border-[#1E1E2E] flex flex-col justify-between z-20 select-none">
+    <aside className="hidden lg:flex w-64 flex-shrink-0 bg-[#0D0D14] border-r border-[#1E1E2E] flex-col justify-between z-20 select-none">
       {/* Brand Header */}
       <div>
         <div className="p-5 border-b border-[#1E1E2E]/80 flex items-center gap-3">
@@ -71,6 +75,7 @@ export function Sidebar({ activeTab, setActiveTab, stats }) {
           {navItems.map((item) => {
             const Icon = item.icon;
             const isActive = activeTab === item.id;
+            const badge = item.id === 'compress' && stats ? stats.compressionRatio : null;
             return (
               <button
                 key={item.id}
@@ -102,9 +107,9 @@ export function Sidebar({ activeTab, setActiveTab, stats }) {
                   </div>
                 </div>
 
-                {item.badge && (
+                {badge && (
                   <Badge variant="cyan" size="sm" className="ml-2">
-                    {item.badge}
+                    {badge}
                   </Badge>
                 )}
               </button>
@@ -131,5 +136,33 @@ export function Sidebar({ activeTab, setActiveTab, stats }) {
         </div>
       </div>
     </aside>
+  );
+}
+
+/* Phones and small tablets have no room for a 256px sidebar, so the same links sit in a bottom bar. */
+export function MobileNav({ activeTab, setActiveTab }) {
+  return (
+    <nav
+      aria-label="Main"
+      className="lg:hidden flex flex-shrink-0 bg-[#0D0D14] border-t border-[#1E1E2E] pb-[env(safe-area-inset-bottom)]"
+    >
+      {navItems.map((item) => {
+        const Icon = item.icon;
+        const isActive = activeTab === item.id;
+        return (
+          <button
+            key={item.id}
+            onClick={() => setActiveTab(item.id)}
+            aria-current={isActive ? 'page' : undefined}
+            className={`flex-1 min-w-0 flex flex-col items-center gap-1 py-2.5 text-[11px] font-medium ${
+              isActive ? 'text-purple-300' : 'text-slate-400'
+            }`}
+          >
+            <Icon className="w-5 h-5" />
+            {item.shortLabel}
+          </button>
+        );
+      })}
+    </nav>
   );
 }

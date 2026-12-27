@@ -68,7 +68,7 @@ export function StatsRow({ stats }) {
             {/* Ambient corner glow */}
             <div className="absolute top-0 right-0 w-24 h-24 bg-purple-500/5 rounded-full blur-2xl pointer-events-none group-hover:bg-purple-500/10 transition-colors" />
 
-            <div className="flex items-center justify-between mb-3">
+            <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
               <div className="flex items-center gap-2">
                 <div className="p-2 rounded-lg bg-[#171724] border border-[#262638] text-slate-300">
                   <Icon className="w-4 h-4" />

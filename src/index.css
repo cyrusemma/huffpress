@@ -34,6 +34,9 @@
   --font-mono: 'JetBrains Mono', monospace;
 }
 
+/* Resets and helpers live in Tailwind's layers. Unlayered CSS always beats
+   layered CSS, so outside them it would cancel classes like px-3.5 or sm:flex. */
+@layer base {
 * {
   box-sizing: border-box;
   margin: 0;
@@ -49,6 +52,7 @@ button, input, select, textarea {
 button {
   cursor: pointer;
   border: none;
+}
 }
 
 select option {
@@ -103,6 +107,7 @@ code, pre, .font-mono {
 }
 
 /* Utility Helpers */
+@layer components {
 .flex { display: flex; }
 .inline-flex { display: inline-flex; }
 .grid { display: grid; }
@@ -275,6 +280,8 @@ code, pre, .font-mono {
 .text-amber-300 { color: #FCD34D; }
 .text-rose-300 { color: #FDA4AF; }
 
+}
+
 /* Glow Utilities */
 .glow-violet {
   box-shadow: 0 0 25px -5px rgba(124, 58, 237, 0.4);
@@ -398,24 +405,24 @@ code, pre, .font-mono {
 /* Responsive Grids */
 .dashboard-grid {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr);
   gap: 1.5rem;
 }
 
 @media (min-width: 1024px) {
   .dashboard-grid {
-    grid-template-columns: 1fr 1fr 1.1fr;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.1fr);
   }
 }
 
 .stats-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1rem;
 }
 
 @media (min-width: 768px) {
   .stats-grid {
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
