@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Sidebar } from './components/layout/Sidebar.jsx';
+import { Sidebar, MobileNav } from './components/layout/Sidebar.jsx';
 import { TopBar } from './components/layout/TopBar.jsx';
 import { BinaryMatrix } from './components/layout/BinaryMatrix.jsx';
 import { Home } from './pages/Home.jsx';
@@ -57,7 +57,7 @@ export function App() {
   };
 
   return (
-    <div className="flex h-screen w-screen overflow-hidden bg-[#0A0A0F] text-slate-100 font-body select-none">
+    <div className="flex h-dvh w-screen overflow-hidden bg-[#0A0A0F] text-slate-100 font-body select-none">
       {/* Background Matrix Effect */}
       <BinaryMatrix />
 
@@ -81,9 +81,9 @@ export function App() {
 
         {/* Dynamic Page Router */}
         <main className="flex-1 overflow-y-auto p-4 sm:p-8 max-w-7xl w-full mx-auto">
-          {errorMessage && (
+          {(errorMessage || fileReaderError) && (
             <div className="mb-6 p-4 rounded-xl bg-rose-950/60 border border-rose-700/60 text-xs font-mono text-rose-200 shadow-lg">
-              <strong>Error:</strong> {errorMessage}
+              <strong>Error:</strong> {errorMessage || fileReaderError}
             </div>
           )}
 
@@ -130,6 +130,8 @@ export function App() {
             <About />
           )}
         </main>
+
+        <MobileNav activeTab={activeTab} setActiveTab={setActiveTab} />
       </div>
     </div>
   );

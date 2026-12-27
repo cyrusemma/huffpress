@@ -27,15 +27,15 @@ export function TopBar({
   };
 
   return (
-    <header className="h-16 border-b border-[#1E1E2E] bg-[#0A0A0F]/80 backdrop-blur-md px-6 flex items-center justify-between z-10 sticky top-0">
+    <header className="h-16 border-b border-[#1E1E2E] bg-[#0A0A0F]/80 backdrop-blur-md px-3 sm:px-6 gap-3 flex items-center justify-between z-10 sticky top-0">
       {/* File Badge & Info */}
       <div className="flex items-center gap-3 min-w-0">
-        <div className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[#141420] border border-[#222234]">
+        <div className="flex items-center gap-2 min-w-0 px-3 py-1.5 rounded-lg bg-[#141420] border border-[#222234]">
           <FileText className="w-4 h-4 text-purple-400 flex-shrink-0" />
           <span className="text-xs font-mono text-slate-200 font-medium truncate max-w-[200px]">
             {fileMeta.name}
           </span>
-          <span className="text-[10px] font-mono text-slate-400 bg-[#1D1D2C] px-1.5 py-0.5 rounded">
+          <span className="text-[10px] font-mono text-slate-400 bg-[#1D1D2C] px-1.5 py-0.5 rounded whitespace-nowrap">
             {formatBytes(fileMeta.size)}
           </span>
         </div>
@@ -62,7 +62,7 @@ export function TopBar({
             aria-label="Select sample dataset"
             onChange={(e) => onSelectPreset(e.target.value)}
             defaultValue="pied-piper"
-            className="bg-[#141420] border border-[#222234] text-slate-200 text-xs font-mono rounded-lg px-2.5 py-1.5 focus:outline-none focus:border-purple-500 cursor-pointer"
+            className="bg-[#141420] border border-[#222234] text-slate-200 text-xs font-mono rounded-lg px-2.5 py-1.5 w-32 sm:w-auto focus:outline-none focus:border-purple-500 cursor-pointer"
           >
             {SAMPLE_PRESETS.map((p) => (
               <option key={p.id} value={p.id}>
@@ -79,7 +79,7 @@ export function TopBar({
             size="sm"
             onClick={handleDownload}
             icon={Download}
-            className="hidden sm:inline-flex"
+            className="max-sm:hidden"
           >
             .huff File
           </Button>
@@ -90,6 +90,7 @@ export function TopBar({
           size="sm"
           onClick={onNavigateToVisualizer}
           icon={Layers}
+          className="max-sm:hidden"
         >
           View Tree
         </Button>
