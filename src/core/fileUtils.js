@@ -99,11 +99,14 @@ export async function calculateSHA256(data) {
  * @returns {Promise<string>}
  */
 export function readFileAsText(file) {
-  return new Promise((resolve, reject) => {
-    const reader = new FileReader();
-    reader.onload = () => resolve(reader.result);
-    reader.onerror = () => reject(new Error(`Failed to read file '${file.name}'`));
-    reader.readAsText(file);
+  // Strict UTF-8: a photo or PDF fails here instead of being silently mangled
+  // into replacement characters that could never be decompressed back.
+  return readFileAsArrayBuffer(file).then((buffer) => {
+    try {
+      return new TextDecoder('utf-8', { fatal: true, ignoreBOM: true }).decode(buffer);
+    } catch {
+      throw new Error(`'${file.name}' is not a UTF-8 text file. HuffPress compresses text and code files only.`);
+    }
   });
 }
 
